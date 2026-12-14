@@ -5,7 +5,7 @@ Zt,Hs,L1,L2,TCP,PX,PZ=62,84,90,90,64,30,22
 cm=1.24e-3  # g/mm3 PLA, pieza maciza (peor caso)
 print("PIEZAS")
 masa={}
-for p in "base eje engrane torreta brazo antebrazo pinza dedo sector sector_meta union union_base union_caja pie tramo mensula charola broche cubo probeta prueba caja tapa".split():
+for p in "base eje engrane torreta brazo antebrazo pinza dedo sector sector_meta union union_base union_caja pie tramo mensula charola broche cubo caja tapa".split():
     m=trimesh.load(f"stl/{p}.stl"); masa[p]=m.volume*cm
     print(f" {p:10s} {m.extents.round(1)} z0={m.bounds[0][2]:.2f} cuerpos={m.body_count} cerrado={m.is_watertight} {masa[p]:.0f} g")
 G=[trimesh.load(f"ensambles/g{i}.stl") for i in range(9)]
