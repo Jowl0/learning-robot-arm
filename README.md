@@ -31,7 +31,7 @@ Los mismos 300 casos, no usados al entrenar, para un algoritmo de reglas escrito
 | Error al dejarlo | 3.1 mm | **1.7 mm** |
 | En su lugar, con engranes muy flojos (4°) | 275 de 300 | **300 de 300** |
 
-Las cuatro primeras filas son con 1.5° de juego en los engranes. Tabla completa en [`comparacion.txt`](https://github.com/Jowl0/brazo-robot/blob/v1/ia/decision/comparacion.txt).
+Las cuatro primeras filas son con 1.5° de juego en los engranes. Tabla completa en [`comparacion.txt`](https://github.com/Jowl0/learning-robot-arm/blob/v1/ia/decision/comparacion.txt).
 
 ### Qué parte de la IA hace la diferencia
 
@@ -82,8 +82,8 @@ La simulación incluye juego en los engranes, paquetes de WiFi perdidos o tarde,
 Linux o macOS; en Windows, WSL. Hace falta [Rust](https://rustup.rs), un compilador de C y Python 3.10 o más nuevo.
 
 ```bash
-git clone https://github.com/Jowl0/brazo-robot.git
-cd brazo-robot
+git clone https://github.com/Jowl0/learning-robot-arm.git
+cd learning-robot-arm
 
 # MuJoCo 4.0.1 (Linux x86_64; para otros sistemas, ver sus descargas)
 curl -LO https://github.com/google-deepmind/mujoco/releases/download/4.0.1/mujoco-4.0.1-linux-x86_64.tar.gz
@@ -118,7 +118,7 @@ Diseño propio impreso en 3D: 5 servos, una ESP32 que los mueve por WiFi y un ce
 
 ## En progreso (v2)
 
-Los números de arriba son de la etiqueta [`v1`](https://github.com/Jowl0/brazo-robot/tree/v1). La simulación en vivo ya usa redes más nuevas.
+Los números de arriba son de la etiqueta [`v1`](https://github.com/Jowl0/learning-robot-arm/tree/v1). La simulación en vivo ya usa redes más nuevas.
 
 - [ ] Armar la base nueva, ya impresa, y medir cuánto baja la holgura.
 - [ ] Publicar las redes entrenadas con el efecto de los cables.
