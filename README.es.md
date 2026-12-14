@@ -1,5 +1,7 @@
 # Brazo robótico que aprende
 
+<img src="imagenes/portada_brazo.jpg" width="100%" alt="learning-robot-arm, Joel Reyes García. El brazo simulado lleva el cubo a la meta">
+
 [English](README.md) | **Español**
 
 **Un brazo que aprende a tomar un objeto y dejarlo en su lugar.** Ve con una red convolucional propia, decide con una red entrenada por imitación y corrige milímetros con lo que aprendió de sus propios intentos.
@@ -10,8 +12,8 @@
 
 <table>
 <tr>
-<td width="50%"><img src="imagenes/simulacion.gif" alt="En simulación, la red lleva el cubo a la meta"></td>
-<td width="50%"><img src="imagenes/brazo_real.gif" alt="En el brazo real, visto desde arriba, la red toma el cubo y lo lleva a la meta"></td>
+<td width="50%"><img src="imagenes/simulacion.webp" alt="En simulación, la red lleva el cubo a la meta"></td>
+<td width="50%"><img src="imagenes/brazo_real.webp" alt="En el brazo real, visto desde arriba, la red toma el cubo y lo lleva a la meta"></td>
 </tr>
 <tr>
 <td align="center">Simulación</td>

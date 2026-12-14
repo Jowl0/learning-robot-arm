@@ -1,5 +1,7 @@
 # Learning Robot Arm
 
+<img src="imagenes/portada_brazo.jpg" width="100%" alt="learning-robot-arm, Joel Reyes García. The simulated arm carries the cube to the goal">
+
 **English** | [Español](README.es.md)
 
 **An arm that learns to pick up an object and put it in place.** It sees with its own convolutional network, decides with a network trained by imitation, and corrects by millimeters using what it learned from its own attempts.
@@ -10,8 +12,8 @@
 
 <table>
 <tr>
-<td width="50%"><img src="imagenes/simulacion.gif" alt="In simulation, the network takes the cube to the goal"></td>
-<td width="50%"><img src="imagenes/brazo_real.gif" alt="On the real arm, seen from above, the network picks up the cube and takes it to the goal"></td>
+<td width="50%"><img src="imagenes/simulacion.webp" alt="In simulation, the network takes the cube to the goal"></td>
+<td width="50%"><img src="imagenes/brazo_real.webp" alt="On the real arm, seen from above, the network picks up the cube and takes it to the goal"></td>
 </tr>
 <tr>
 <td align="center">Simulation</td>
