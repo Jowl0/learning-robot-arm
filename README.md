@@ -127,3 +127,5 @@ Los números de arriba son de la etiqueta [`v1`](https://github.com/Jowl0/brazo-
 ## Autoría
 
 Desarrollo: Joel Reyes García. Proyecto final de Fundamentos de Inteligencia Artificial, ESFM (IPN), 2026, entregado en equipo con Rodrigo Sosa Mendoza.
+
+Licencia [MIT](LICENSE).
