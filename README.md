@@ -6,7 +6,7 @@
 
 **En progreso:** v1 entregada (7 de diciembre de 2026) · v2 en desarrollo
 
-[Simulación en vivo](https://brazo-robot.jowlab.com/) · [Cómo correrlo](#cómo-correrlo)
+[Simulación en vivo](https://brazo-robot.jowlab.com/) · [Presentación (PDF)](presentacion/presentacion_brazo.pdf) · [Cómo correrlo](#cómo-correrlo)
 
 <table>
 <tr>

@@ -277,7 +277,7 @@
 
   \vspace{3mm}
   \begin{ventanat}{base de datos propia}\scriptsize
-    1\,034\,996 decisiones etiquetadas + 29\,664 intentos de tomar y dejar + fotos simuladas: todo generado por nosotros, sin etiquetar a mano. Se pueden ver en vivo en \textbf{datos.jowlab.com}.
+    1\,034\,996 decisiones etiquetadas + 29\,664 intentos de tomar y dejar + fotos simuladas: todo generado por nosotros, sin etiquetar a mano. Simulación en vivo: \textbf{brazo-robot.jowlab.com}.
   \end{ventanat}
 \end{frame}
 
@@ -311,8 +311,8 @@
     Etapa & Qué logró & Problema que quedaba \\
     \midrule
     \textbf{1. Algoritmo}\newline reglas a mano & 299 de 300; 66\,\% a la primera & no aprende; el cubo gira en la pinza \\
-    \textbf{2. Imitación}\newline copiar al maestro & la red aprende las reglas & copia también sus tropiezos; nunca ve sus errores: 48\,\% a la primera \\
-    \textbf{3. DAgger}\newline la red maneja, el maestro corrige & 79\,\% a la primera & siguen faltando milímetros \\
+    \textbf{2. Imitación}\newline copiar al maestro & la red iguala a las reglas que imita: 70\,\% a la primera & imita, pero no supera: fallan los milímetros \\
+    \textbf{3. DAgger}\newline la red maneja, el maestro corrige & 69\,\% a la primera: sin cambio en esta prueba & siguen faltando milímetros \\
     \textbf{4. Correcciones}\newline aprende de sus intentos & 83\,\%; 300 de 300 con engranes flojos; 1.7 mm & necesita códigos para ver \\
     \textbf{5. Visión}\newline red Ojo & cualquier objeto, a 1.4 mm & el triángulo resbala en ciertos giros: 52\,\% a la primera \\
     \textbf{6. Evolución}\newline busca una maniobra & triángulo: 91\,\% a la primera (97\,\% logrado) & --- \\
@@ -893,24 +893,24 @@ for v, (n, mm, solo) in enumerate(RON):
     \end{column}
     \begin{column}{0.42\linewidth}
       \centering\small
-      \begin{tabular}{ccc}
+      \footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{cccc}
         \toprule
-        Vuelta & Logrados & A la primera \\
+        Vuelta & Ruido & Logra & 1.er intento \\
         \midrule
-        0 (maestro) & 91 \% & 48 \% \\
-        1 & 97 \% & 76 \% \\
-        2 & 98 \% & 80 \% \\
-        3 & 98 \% & 79 \% \\
+        0 (maestro) & 5 mm & 91 \% & 48 \% \\
+        1 & 3 mm & 97 \% & 76 \% \\
+        2 & 2 mm & 98 \% & 80 \% \\
+        3 & 1 mm & 98 \% & 79 \% \\
         \bottomrule
       \end{tabular}
       \vspace{2mm}
 
-      \raggedright\footnotesize Copia al maestro el 99.85\,\% de las veces, pero ya no comete los mismos tropiezos. La columna \texttt{mm}: cuánto explora al azar, de 5 a 1 mm.
+      \raggedright\footnotesize Copia al maestro el 99.85\,\% de las veces. El ruido se agrega a propósito para explorar; como cambia en cada vuelta, \textbf{estas filas no se comparan entre sí}.
     \end{column}
   \end{columns}
 \end{frame}
 
-\begin{frame}{Análisis: los datos mejoran en cada vuelta}
+\begin{frame}{Análisis: los datos de cada vuelta}
   \begin{columns}[T]
     \begin{column}{0.5\linewidth}
       \centering
@@ -936,7 +936,7 @@ for v, (n, mm, solo) in enumerate(RON):
       \end{tabular}
       \vspace{3mm}
 
-      \raggedright\small Cada vuelta, la red maneja mejor, y sus datos son de \textbf{situaciones más parecidas} a las que vivirá: por eso el error al dejar baja a la mitad.
+      \raggedright\small Cada vuelta explora con \textbf{menos ruido} (de 5 a 1 mm) y desde la 1 ya maneja la red con sus correcciones: por las dos cosas baja el error al dejar. Sin ruido, en los mismos 300 casos: imitación 70\,\% a la primera, con DAgger 69\,\% y con correcciones \textbf{83\,\%}.
     \end{column}
   \end{columns}
 \end{frame}
@@ -1352,7 +1352,7 @@ ancho    ← 40 % el de antes + 60 % el de los mejores
   \begin{enumerate}
     \setlength{\itemsep}{0.55em}
     \item \textbf{Datos sin etiquetar a mano}: un maestro en simulación generó una base de datos de un millón de ejemplos.
-    \item \textbf{Copiar no basta}: con DAgger la red ve sus propios errores; entregar a la primera sube de 48\,\% a 79\,\%.
+    \item \textbf{Copiar no basta}: a la primera, imitar da 70\,\% y con DAgger 69\,\%; las correcciones aprendidas lo suben a 83\,\%.
     \item \textbf{Lo que las reglas no prevén se aprende}: con engranes flojos (4°), la red deja 300 de 300 cubos; el algoritmo, 275.
     \item \textbf{Combinar técnicas}: cada red resuelve una parte chica ---decidir, corregir, ver--- y la evolución encuentra lo que nadie programó. Corren 50 veces por segundo, sin GPU.
     \item \textbf{Repartir el trabajo}: la IA decide; la geometría y el firmware garantizan que sea seguro, como en la industria.
@@ -1367,7 +1367,7 @@ ancho    ← 40 % el de antes + 60 % el de los mejores
     \item \textbf{Todo está medido en simulación.} El juego de los engranes, el retraso y el ruido de la cámara son \emph{estimados}; en el brazo real pueden ser otros.
     \item La cámara se supone \textbf{calibrada} (±1 mm); esa calibración sin códigos aún no existe.
     \item Objetos de \textbf{19 a 38 mm}, uno a la vez, que contrastan con el piso.
-    \item \textbf{decide} copia al maestro el 99.85\,\% de las veces: no decide mejor que él. La mejora viene de las \textbf{correcciones} aprendidas y de DAgger.
+    \item \textbf{decide} copia al maestro el 99.85\,\% de las veces: no decide mejor que él. La mejora viene de las \textbf{correcciones} aprendidas.
     \item Parte de la rapidez viene de reglas nuevas, no solo de la red.
     \item Solo puede elegir entre \textbf{45 movimientos}.
   \end{itemize}
@@ -1395,7 +1395,7 @@ ancho    ← 40 % el de antes + 60 % el de los mejores
   \end{itemize}
 \end{frame}
 
-\inkfinal{{\Huge\bfseries Gracias}\par\vspace{4mm}{\large ¿Preguntas?}\par\vspace{8mm}\includegraphics[width=30mm]{qr_datos.png}\par\vspace{2mm}{\small Simula un cubo y mira sus datos: \textbf{datos.jowlab.com}}}
+\inkfinal{{\Huge\bfseries Gracias}\par\vspace{4mm}{\large ¿Preguntas?}\par\vspace{8mm}\includegraphics[width=30mm]{qr_datos.png}\par\vspace{2mm}{\small Simulación en vivo: \textbf{brazo-robot.jowlab.com}}}
 
 
 
