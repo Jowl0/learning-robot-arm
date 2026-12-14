@@ -1,6 +1,8 @@
-# Brazo robot
+# Learning Robot Arm
 
 **Un brazo que aprende a tomar un objeto y dejarlo en su lugar.** Ve con una red convolucional propia, decide con una red entrenada por imitación y corrige milímetros con lo que aprendió de sus propios intentos.
+
+*A robotic arm that learns to pick up an object and put it in place. It sees with its own convolutional network, decides with a network trained by imitation, and corrects by millimeters using what it learned from its own attempts. In simulation it places 300 of 300 cubes, 83% on the first try (66% with hand-written rules).*
 
 **En progreso:** v1 entregada (7 de diciembre de 2026) · v2 en desarrollo
 
